@@ -2,4 +2,5 @@
 
 body {
     font-family: "Ubuntu";
+    overflow-x: hidden;
 }

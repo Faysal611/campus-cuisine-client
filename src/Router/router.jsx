@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router";
 import DefaultLayout from "../layouts/DefaultLayout";
-import Banner from "../components/home components/Banner";
+import MealTab from "../components/home components/MealTab";
 
 export const router = createBrowserRouter([
     {
@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                Component: Banner
+                Component: MealTab
             }
         ]
     }
