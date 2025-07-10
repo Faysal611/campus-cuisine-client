@@ -1,14 +1,23 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import Navbar from '../components/shared components/Navbar';
 import Footer from '../components/shared components/Footer';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import Banner from '../components/home components/Banner';
+import { AllContext } from '../context/CreateContext';
+import Loading from '../components/shared components/Loading';
 
 const DefaultLayout = () => {
+    const location = useLocation();
+    const {isLoading} = useContext(AllContext);
+
+    if(isLoading) {
+        return <Loading></Loading>
+    }
+
     return (
         <div>
             <Navbar></Navbar>
-            <Banner></Banner>
+            {location.pathname === "/" && <Banner></Banner>}
             <div className='max-w-[96%] mx-auto'>
                 <Outlet></Outlet>
             </div>
