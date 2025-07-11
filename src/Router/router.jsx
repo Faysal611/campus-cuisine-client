@@ -6,6 +6,10 @@ import Meals from "../components/other components/Meals";
 import UpcomingMeals from "../components/other components/UpcomingMeals";
 import SignUp from "../components/auth components/SignUp";
 import Contact from "../components/other components/Contact";
+import DashboardLayout from "../layouts/DashboardLayout";
+import Profile from "../components/dashboard components/Profile";
+import ReqMeals from "../components/dashboard components/ReqMeals";
+import AddMeal from "../components/dashboard components/AddMeal";
 
 export const router = createBrowserRouter([
     {
@@ -35,7 +39,25 @@ export const router = createBrowserRouter([
         ]
     },
     {
-        path: "/loading",
-        Component: Loading
+        path: "/dashboard",
+        Component: DashboardLayout,
+        children: [
+            {
+                index: true,
+                Component: Profile
+            },
+            {
+                path: "/dashboard/requestedmeals",
+                Component: ReqMeals
+            },
+            {
+                path: "/dashboard/myprofile",
+                Component: Profile
+            },
+            {
+                path: "/dashboard/addmeal",
+                Component: AddMeal
+            }
+        ]
     }
 ])

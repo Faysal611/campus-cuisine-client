@@ -9,7 +9,6 @@ import { Button } from '@mui/material';
 const Navbar = () => {
     const [isWhite, setIsWhite] = useState(false);
     const {user} = useContext(AllContext)
-    console.log(user)
     useEffect(() => {
         window.addEventListener("scroll", () => {
             if (window.scrollY === 0) {
@@ -22,7 +21,7 @@ const Navbar = () => {
     }, [])
 
     return (
-        <div className={`flex justify-between items-center ${isWhite ? "bg-[#ffffff]" : "bg-transparent py-4"} w-screen duration-200 px-10 z-10 sticky top-0 ${isWhite ? "outline-gray-400 outline-2" : ""}`}>
+        <div className={`flex z-50 relative justify-between items-center ${isWhite ? "bg-[#ffffff]" : "bg-transparent py-4"} w-screen duration-200 px-10 z-10 sticky top-0 ${isWhite ? "outline-gray-400 outline-2" : ""}`}>
             <div>
                 <Logo isWhite={isWhite} height={78}></Logo>
             </div>
@@ -35,7 +34,7 @@ const Navbar = () => {
             </div>
             <div className='flex gap-2 items-center'>
                 <IoMdNotificationsOutline size={27} />
-                {user ? <ProfileMenu></ProfileMenu> : <Link to={"/signUp"} className=' px-4 py-2 bg-[#034f39] text-white rounded-2xl ml-3 text-xl'>Join Us</Link>}
+                {user ? <ProfileMenu></ProfileMenu> : <Link to={"/signUp"} className=' px-4 py-2 bg-[#185846] text-white rounded-2xl ml-3 text-xl'>Join Us</Link>}
             </div>
             
         </div>

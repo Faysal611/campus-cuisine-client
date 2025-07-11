@@ -8,6 +8,7 @@ import { signOut } from 'firebase/auth';
 import toast from 'react-hot-toast';
 import { auth } from '../../../firebase.config';
 import { IoIosLogOut } from 'react-icons/io';
+import { Link } from 'react-router';
 
 export default function ProfileMenu() {
     const {user, isLoading} = useContext(AllContext)
@@ -55,7 +56,7 @@ export default function ProfileMenu() {
                 }}
             >
                 <p className='text-center font-semibold mx-4'>{user.displayName}</p>
-                <MenuItem onClick={handleClose}>Dashboard</MenuItem>
+                <MenuItem onClick={handleClose}><Link to={"/dashboard"}>Dashboard</Link></MenuItem>
                 <MenuItem onClick={handleLogout}><span className='text-red-500 mr-2'>Logout</span><IoIosLogOut color='red' size={24} /></MenuItem>
             </Menu>
         </div>

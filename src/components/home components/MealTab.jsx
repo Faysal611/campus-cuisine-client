@@ -1,9 +1,65 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const MealTab = () => {
+    const allMealsRef = useRef();
+    const breakfastRef = useRef();
+    const lunchRef = useRef();
+    const dinnerRef = useRef();
+    // const [selected, setSelected] = useState("All Meals");
+
+    const handleSelect = (e) => {
+        // setSelected(e.target.textContent)
+        const allTabs = [allMealsRef.current, breakfastRef.current, lunchRef.current, dinnerRef.current];
+        allTabs.forEach((tab) => {
+            if (tab.textContent === e.target.textContent) {
+                tab.style.backgroundColor = "#034f1c";
+                tab.style.color = "white"
+                tab.style.border = "2px solid #034f1c"
+                tab.style.borderRight = "0px solid red"
+                
+            } else {
+                tab.style.border = "2px solid #034f1c"
+                tab.style.backgroundColor = "white"
+                tab.style.color = "black"
+                tab.style.borderRight = "0px solid red"
+                
+            }
+        })
+    }
+
+    useEffect(() => {
+        const allTabs = [allMealsRef.current, breakfastRef.current, lunchRef.current, dinnerRef.current];
+        allTabs.forEach((tab) => {
+            if (tab.textContent === "All Meals") {
+                tab.style.backgroundColor = "#034f1c";
+                tab.style.color = "white"
+                tab.style.border = "2px solid #034f1c"
+                tab.style.borderRight = "0px solid red"
+                
+            } else {
+                tab.style.border = "2px solid #034f1c"
+                tab.style.backgroundColor = "white"
+                tab.style.color = "black"
+                tab.style.borderRight = "0px solid red"
+                
+            }
+        })
+    }, [])
+
     return (
-        <div className='h-[500px] mt-[800px]'>
-            meals tab
+        <div className='h-[500px] mt-[430px] mb-20'>
+            <p className='text-5xl font-bold text-[#034f1c]'>Checkout Today's Meals!</p>
+            
+            <div className='flex items-center mt-9 mx-5'>
+                <div className='flex flex-col gap-12'>
+                    <div ref={allMealsRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>All Meals</div>
+                    <div ref={breakfastRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Breakfast</div>
+                    <div ref={lunchRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Lunch</div>
+                    <div ref={dinnerRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Dinner</div>
+                </div>
+                <div className='bg-[#034f1c] w-[90%] h-[450px] rounded-2xl'></div>
+            </div>
+
         </div>
     );
 };
