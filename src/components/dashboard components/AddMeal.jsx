@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { upload } from '../../utils/upload';
+import { AllContext } from '../../context/CreateContext';
+import Loading from "../shared components/Loading";
+import { axiosInstance } from '../../axios/axios';
 
 const AddMeal = () => {
     const {register, handleSubmit} = useForm();
     const [mealImageUrl, setMealImageUrl] = useState("");
+    const {user, loading} = useContext(AllContext)
 
     const handleImage = async e => {
         const imageFile = e.target.files[0]
@@ -12,14 +16,21 @@ const AddMeal = () => {
         formData.append("image", imageFile)
         const {data} = await upload(formData)
         setMealImageUrl(data.data.url)
+    }
+
+    const handleFormSubmit = async mealData => {
+        mealData.imageUrl = mealImageUrl
+        mealData.ingredients = mealData.ingredients.split(",")
+        mealData.email = user.email
+        mealData.name = user.displayname
+        mealData.like = 0;
+        mealData.rating = 0.0;
+
+        const {data} = await axiosInstance.post("/addMeal", mealData)
         console.log(data)
     }
 
-    const handleFormSubmit = data => {
-        data.imageUrl = mealImageUrl
-        data.ingredients = data.ingredients.split(",")
-        
-    }
+    if(loading) return <Loading></Loading>
 
     return (
         <div>

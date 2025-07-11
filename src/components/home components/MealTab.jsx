@@ -1,14 +1,15 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { axiosInstance } from '../../axios/axios';
 
 const MealTab = () => {
     const allMealsRef = useRef();
     const breakfastRef = useRef();
     const lunchRef = useRef();
     const dinnerRef = useRef();
-    // const [selected, setSelected] = useState("All Meals");
+    const [selected, setSelected] = useState("All Meals");
 
     const handleSelect = (e) => {
-        // setSelected(e.target.textContent)
+        setSelected(e.target.textContent)
         const allTabs = [allMealsRef.current, breakfastRef.current, lunchRef.current, dinnerRef.current];
         allTabs.forEach((tab) => {
             if (tab.textContent === e.target.textContent) {
@@ -45,6 +46,14 @@ const MealTab = () => {
             }
         })
     }, [])
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const { data } = await axiosInstance.get(`/tabMeals/${selected}`)
+            console.log(data)
+        }
+        fetchData()
+    }, [selected])
 
     return (
         <div className='h-[500px] mt-[430px] mb-20'>
