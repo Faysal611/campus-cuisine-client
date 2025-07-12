@@ -10,6 +10,7 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import Profile from "../components/dashboard components/Profile";
 import ReqMeals from "../components/dashboard components/ReqMeals";
 import AddMeal from "../components/dashboard components/AddMeal";
+import HomeLayout from "../components/home components/HomeLayout"
 
 export const router = createBrowserRouter([
     {
@@ -18,7 +19,7 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                Component: MealTab
+                Component: HomeLayout
             },
             {
                 path: "/meals",

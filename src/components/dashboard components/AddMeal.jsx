@@ -4,6 +4,7 @@ import { upload } from '../../utils/upload';
 import { AllContext } from '../../context/CreateContext';
 import Loading from "../shared components/Loading";
 import { axiosInstance } from '../../axios/axios';
+import toast from 'react-hot-toast';
 
 const AddMeal = () => {
     const {register, handleSubmit} = useForm();
@@ -27,7 +28,11 @@ const AddMeal = () => {
         mealData.rating = 0.0;
 
         const {data} = await axiosInstance.post("/addMeal", mealData)
-        console.log(data)
+        if(data.acknowledged) {
+            toast.success("Meal added!")
+        } else {
+            toast.error("error occured")
+        }
     }
 
     if(loading) return <Loading></Loading>

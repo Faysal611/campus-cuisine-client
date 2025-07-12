@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { axiosInstance } from '../../axios/axios';
+import HomeMealCard from "./HomeMealCard";
 
 const MealTab = () => {
     const allMealsRef = useRef();
@@ -7,6 +8,7 @@ const MealTab = () => {
     const lunchRef = useRef();
     const dinnerRef = useRef();
     const [selected, setSelected] = useState("All Meals");
+    const [allMeals, setAllMeals] = useState([]);
 
     const handleSelect = (e) => {
         setSelected(e.target.textContent)
@@ -50,13 +52,13 @@ const MealTab = () => {
     useEffect(() => {
         const fetchData = async () => {
             const { data } = await axiosInstance.get(`/tabMeals/${selected}`)
-            console.log(data)
+            setAllMeals(data.slice(0,3))
         }
         fetchData()
     }, [selected])
 
     return (
-        <div className='h-[500px] mt-[430px] mb-20'>
+        <div className='h-[550px] mt-[430px] mb-20 ml-5'>
             <p className='text-5xl font-bold text-[#034f1c]'>Checkout Today's Meals!</p>
             
             <div className='flex items-center mt-9 mx-5'>
@@ -66,7 +68,12 @@ const MealTab = () => {
                     <div ref={lunchRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Lunch</div>
                     <div ref={dinnerRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Dinner</div>
                 </div>
-                <div className='bg-[#034f1c] w-[90%] h-[450px] rounded-2xl'></div>
+                <div className='bg-[#034f1c] w-[88%] h-[490px] rounded-2xl'>
+                    <div className='flex gap-10 justify-center relative top-1/2 -translate-y-1/2'>
+                        {allMeals.map(meal => <HomeMealCard meal={meal}></HomeMealCard>)}
+                    </div>
+                    
+                </div>
             </div>
 
         </div>
