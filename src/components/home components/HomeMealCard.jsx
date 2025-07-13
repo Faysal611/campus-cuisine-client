@@ -8,7 +8,7 @@ const MealCard = ({ meal }) => {
             <img src={imageUrl} alt={title} className="h-[250px] w-full object-cover p-4" />
             <div className="p-4">
                 <h2 className="text-xl font-semibold text-gray-800 mb-2">{title}</h2>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-4 mx-4">
                     <span className="text-green-600 font-bold text-lg">${price}</span>
                     <span className="text-yellow-500 font-medium">⭐ {rating}</span>
                 </div>

@@ -3,6 +3,7 @@ import { AllContext } from './CreateContext';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, updateProfile } from 'firebase/auth';
 import { auth } from '../../firebase.config';
 import toast from 'react-hot-toast';
+import { FaCrown, FaGem, FaStar } from 'react-icons/fa';
 
 const ContextProvider = ({ children }) => {
 
@@ -59,11 +60,43 @@ const ContextProvider = ({ children }) => {
         })
     }
 
+    const packages = [
+            {
+                title: "Silver",
+                price: "$9.99/mo",
+                features: ["Access to basic meals", "Email support", "1 user only"],
+                icon: <FaStar size={70} className="text-gray-400 text-4xl" />,
+                bg: "bg-white",
+                border: "border-gray-400",
+                color: "#99a1af"
+            },
+            {
+                title: "Platinum",
+                price: "$29.99/mo",
+                features: ["All Gold features", "Personal meal planner", "Unlimited users"],
+                icon: <FaGem size={70} className="text-purple-500 text-4xl" />,
+                bg: "bg-purple-50",
+                border: "border-purple-400",
+                color: "#ad46ff"
+            },
+            {
+                title: "Gold",
+                price: "$19.99/mo",
+                features: ["All Silver features", "Priority support", "Up to 3 users"],
+                icon: <FaCrown size={70} className="text-yellow-500 text-4xl" />,
+                bg: "bg-yellow-50",
+                border: "border-yellow-400",
+                color: "#f0b100"
+            },
+    
+        ];
+
     const obj = {
         user,
         isLoading,
         handleSignUp,
-        googleSignUp
+        googleSignUp,
+        packages
     }
 
     return (

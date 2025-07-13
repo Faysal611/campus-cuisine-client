@@ -11,6 +11,7 @@ import Profile from "../components/dashboard components/Profile";
 import ReqMeals from "../components/dashboard components/ReqMeals";
 import AddMeal from "../components/dashboard components/AddMeal";
 import HomeLayout from "../components/home components/HomeLayout"
+import CheckOutPage from "../components/other components/CheckOutPage";
 
 export const router = createBrowserRouter([
     {
@@ -36,6 +37,10 @@ export const router = createBrowserRouter([
             {
                 path: "/contact",
                 Component: Contact
+            },
+            {
+                path: "/checkout/:tier",
+                Component: CheckOutPage
             }
         ]
     },
