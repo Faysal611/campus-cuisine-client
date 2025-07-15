@@ -26,6 +26,7 @@ const AddMeal = () => {
         mealData.name = user.displayname
         mealData.like = 0;
         mealData.rating = 0.0;
+        mealData.likedUsers = [];
 
         const {data} = await axiosInstance.post("/addMeal", mealData)
         if(data.acknowledged) {
@@ -101,7 +102,7 @@ const AddMeal = () => {
                         <div className='flex flex-col flex-grow-2 space-y-4'>
                             <label className="block mb-1 text-gray-600">Price</label>
                             <input
-                                {...register("price")}
+                                {...register("price", {valueAsNumber: true})}
                                 required
                                 name='price'
                                 type="number"
