@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { upload } from '../../utils/upload';
 import { AllContext } from '../../context/CreateContext';
+import { addUserToDB } from '../../utils/addUser';
 
 const Signup = () => {
     const [imageName, setImageName] = useState(null);
@@ -14,6 +15,14 @@ const Signup = () => {
         const formData = Object.fromEntries(formObj.entries())
         formData.photoURL = imageUrl;
         handleSignUp(formData)
+
+        addUserToDB({
+            username: formData.name,
+            email: formData.email,
+            photoURL: formData.photoURL,
+            badge: "none",
+            role: "user"
+        })
     }
 
     const handleImageFile = async (e) => {

@@ -25,7 +25,7 @@ const CheckOutPage = () => {
                     ))}
                 </ul>
                 <Elements stripe={stripePromise}>
-                    <CheckoutForm amount={parseFloat(pkg.price.slice(1).split("/")[0])} color={pkg.color}></CheckoutForm>
+                    <CheckoutForm pkgTitle={pkg.title} amount={parseFloat(pkg.price.slice(1).split("/")[0])} color={pkg.color}></CheckoutForm>
                 </Elements>
             </div>
 

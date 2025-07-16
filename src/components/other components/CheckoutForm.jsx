@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import "../../../src/stripe.css"
 import { CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { axiosInstance } from '../../axios/axios';
 import toast from 'react-hot-toast';
 import { BeatLoader } from "react-spinners";
+import { AllContext } from '../../context/CreateContext';
+import Loading from '../shared components/Loading';
 
-const CheckoutForm = ({color, amount}) => {
+const CheckoutForm = ({ color, amount, pkgTitle }) => {
     const stripe = useStripe();
     const elements = useElements();
     const [errorText, setErrorText] = useState("");
     const [processing, setProcessing] = useState(false);
+    const {user, isLoading} = useContext(AllContext)
     
     const handleSubmit = async (event) => {
         // Block native form submission.
@@ -32,7 +35,7 @@ const CheckoutForm = ({color, amount}) => {
             const { data } = await axiosInstance.post("/create-payment-intent", {
                 amount
             })
-            console.log(data)
+
             const { error, paymentIntent } = await stripe.confirmCardPayment(data.clientSecret, {
                 payment_method: {
                     card: card
@@ -45,8 +48,9 @@ const CheckoutForm = ({color, amount}) => {
                 setProcessing(false)
             } else if (paymentIntent.status === "succeeded") {
                 toast.success("Payment Successful!")
-                setErrorText("")
                 setProcessing(false)
+                await axiosInstance.patch(`/updateBadge?badge=${pkgTitle}&email=${user.email}`)
+                setErrorText("")
             }
 
         } catch (err) {
@@ -55,6 +59,8 @@ const CheckoutForm = ({color, amount}) => {
             setProcessing(false)
         }
     };
+
+    if(isLoading) return <Loading></Loading>
 
     return (
         <form className='w-full mt-4' onSubmit={handleSubmit}>

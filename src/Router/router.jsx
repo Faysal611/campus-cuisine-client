@@ -8,11 +8,11 @@ import SignUp from "../components/auth components/SignUp";
 import Contact from "../components/other components/Contact";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Profile from "../components/dashboard components/Profile";
-import ReqMeals from "../components/dashboard components/ReqMeals";
 import AddMeal from "../components/dashboard components/AddMeal";
 import HomeLayout from "../components/home components/HomeLayout"
 import CheckOutPage from "../components/other components/CheckOutPage";
 import MealDetail from "../components/other components/MealDetail";
+import RequestedMeal from "../components/dashboard components/RequestedMeal";
 
 export const router = createBrowserRouter([
     {
@@ -55,11 +55,12 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                Component: Profile
+                Component: Profile,
+                
             },
             {
                 path: "/dashboard/requestedmeals",
-                Component: ReqMeals
+                Component: RequestedMeal
             },
             {
                 path: "/dashboard/myprofile",

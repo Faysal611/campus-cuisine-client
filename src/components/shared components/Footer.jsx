@@ -4,7 +4,6 @@ import Logo from './Logo';
 const Footer = () => {
     return (
 
-
         <footer className="bg-[#000000]">
             <div className="mx-auto w-full max-w-screen-xl py-4 lg:py-8">
                 <div className="md:flex md:justify-between">

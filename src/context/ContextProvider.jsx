@@ -4,6 +4,7 @@ import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged,
 import { auth } from '../../firebase.config';
 import toast from 'react-hot-toast';
 import { FaCrown, FaGem, FaStar } from 'react-icons/fa';
+import { addUserToDB } from '../utils/addUser';
 
 const ContextProvider = ({ children }) => {
 
@@ -53,6 +54,14 @@ const ContextProvider = ({ children }) => {
                     color: '#fff',
                 },
             });
+
+            addUserToDB({
+                username: user.displayName,
+                email: user.email,
+                photoURL: user.photoURL,
+                badge: "none",
+                role: "user"
+            })
         })
         .catch((error) => {
             toast.error("Error occured!")

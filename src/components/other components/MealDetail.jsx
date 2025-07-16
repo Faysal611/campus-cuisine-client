@@ -49,7 +49,7 @@ const MealDetail = () => {
             userEmail: user.email,
             status: "pending"
         });
-        if (response.data.acknowledged) alert("Meal request sent!");
+        if (response.data.acknowledged) toast.success("Meal request sent!");
     };
 
     if (!meal) return <p>Loading...</p>;
