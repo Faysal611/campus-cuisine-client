@@ -5,11 +5,12 @@ import Loading from "../shared components/Loading";
 import { useQuery } from '@tanstack/react-query';
 import { axiosInstance } from '../../axios/axios';
 import { Link } from 'react-router';
+import toast from 'react-hot-toast';
 
 const RequestedMeal = () => {
     const {user, isLoading:authLoading} = useContext(AllContext);
 
-    const {data:meals = [], isLoading, isError} = useQuery({
+    const {data:meals = [], isLoading, isError, refetch} = useQuery({
         queryKey: ["mealData", user?.email],
         queryFn: async() => {
             const { data } = await axiosInstance(`/get-reqested-meals/${user.email}`)
@@ -22,8 +23,12 @@ const RequestedMeal = () => {
     if(isLoading) return <Loading></Loading>
     if(isError) return <p>Error happed</p>
 
-    const handleDelete = (mealId) => {
-        console.log(mealId)
+    const handleDelete = async(mealId) => {
+        const { data } = await axiosInstance.delete(`/deleteReq/${mealId}`)
+        if (data.deletedCount) {
+            refetch()
+            toast.success("Deleted Successfully!!")
+        }
     }
 
     return (
@@ -33,11 +38,11 @@ const RequestedMeal = () => {
                 <table className="min-w-full table-auto border border-gray-300 text-sm text-left">
                     <thead className="bg-gray-100">
                         <tr>
-                            <th className="px-4 py-2 border">Title</th>
-                            <th className="px-4 py-2 border text-center">Likes & Rating</th>
-                            <th className="px-4 py-2 border text-center">Status</th>
-                            <th className="px-4 py-2 border text-center">Cancel Request</th>
-                            <th className="px-4 py-2 border text-center">View Details</th>
+                            <th className="px-4 py-2 bg-[#034f1c] text-white border">Title</th>
+                            <th className="px-4 py-2 bg-[#034f1c] text-white border text-center">Likes & Rating</th>
+                            <th className="px-4 py-2 bg-[#034f1c] text-white border text-center">Status</th>
+                            <th className="px-4 py-2 bg-[#034f1c] text-white border text-center">Cancel Request</th>
+                            <th className="px-4 py-2 bg-[#034f1c] text-white border text-center">View Details</th>
                         </tr>
                     </thead>
                     <tbody>
