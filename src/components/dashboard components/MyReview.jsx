@@ -101,10 +101,7 @@ const MyReview = () => {
                                                     </button>
                                                 </div>
                                             </td>
-                                        </tr>
-
-                                        {/* modal */}
-                                        
+                                        </tr>  
                                     </>
 
                                 ))
