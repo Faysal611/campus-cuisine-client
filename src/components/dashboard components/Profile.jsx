@@ -14,7 +14,6 @@ const ProfileCard = () => {
 
             try {
                 const { data } = await axiosInstance.get(`/getUser?email=${contextUser.email}`);
-                console.log("Fetched user data:", data);
                 setUser(data);
             } catch (error) {
                 console.error("Failed to fetch user:", error);
