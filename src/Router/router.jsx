@@ -14,6 +14,7 @@ import CheckOutPage from "../components/other components/CheckOutPage";
 import MealDetail from "../components/other components/MealDetail";
 import RequestedMeal from "../components/dashboard components/RequestedMeal";
 import AllMeals from "../components/dashboard components/AllMeals";
+import MyReview from "../components/dashboard components/MyReview";
 
 export const router = createBrowserRouter([
     {
@@ -74,6 +75,10 @@ export const router = createBrowserRouter([
             {
                 path: "/dashboard/allmeals",
                 Component: AllMeals
+            },
+            {
+                path: "/dashboard/myreviews",
+                Component: MyReview
             }
         ]
     }
