@@ -13,20 +13,23 @@ const ManageUsers = () => {
         const formData = new FormData(e.target);
         const filter = Object.fromEntries(formData.entries());
         const {data} = await axiosInstance.post("/getUser", filter)
+        console.log(data)
         setUserData(data)
     }
 
-    const {isLoading} = useQuery({
+    const {isLoading, refetch} = useQuery({
         queryKey: ['user'],
         queryFn: async () => {
-            const { data } = await axiosInstance.post("/getUser", {text:"hi"})
+            const { data } = await axiosInstance.post("/getUser", {type: "", text:"hi"})
             setUserData(data)
             return data;
         }   
     })
 
-    const onMakeAdmin = (user) => {
-        console.log(user)
+    const onMakeAdmin = async (user) => {
+        const {data} = await axiosInstance.patch(`/makeAdmin/${user.email}`)
+        console.log(data)
+        refetch()
     }
 
     if(isLoading) return <Loading></Loading>
@@ -50,6 +53,7 @@ const ManageUsers = () => {
                             <th className="py-3 px-4 text-left border">User</th>
                             <th className="py-3 px-4 text-left border">Email</th>
                             <th className="py-3 px-4 text-left border">Subscription</th>
+                            <th className="py-3 px-4 text-left border">Role</th>
                             <th className="py-3 px-4 text-center border">Action</th>
                         </tr>
                     </thead>
@@ -69,6 +73,11 @@ const ManageUsers = () => {
                                 <td className="py-3 px-4 font-semibold text-[#034f1c]">
                                     <span className="flex items-center gap-1">
                                         <FaCrown className="text-yellow-500" /> {user.badge}
+                                    </span>
+                                </td>
+                                <td className="py-3 px-4 font-semibold text-[#034f1c]">
+                                    <span className="flex items-center gap-1">
+                                        <FaCrown className="text-yellow-500" /> {user.role}
                                     </span>
                                 </td>
                                 <td className="py-3 px-4 text-center">

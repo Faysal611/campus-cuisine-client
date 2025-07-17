@@ -56,9 +56,9 @@ const ContextProvider = ({ children }) => {
             });
 
             addUserToDB({
-                username: user.displayName,
-                email: user.email,
-                photoURL: user.photoURL,
+                username: auth.currentUser.displayName,
+                email: auth.currentUser.email,
+                photoURL: auth.currentUser.photoURL,
                 badge: "none",
                 role: "user"
             })

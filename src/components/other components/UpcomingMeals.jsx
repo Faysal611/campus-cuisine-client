@@ -1,9 +1,28 @@
-import React from 'react';
+import { useQuery } from "@tanstack/react-query";
+import { axiosInstance } from "../../axios/axios";
+import Loading from "../shared components/Loading";
+import UpcomingMealCard from "./UpcomingMealCard";
+
 
 const UpcomingMeals = () => {
+    const { data: upcomingMeals = [], isLoading } = useQuery({
+        queryKey: ["upcoming"],
+        queryFn: async () => {
+            const { data } = await axiosInstance.get("/getUpcoming")
+            return data;
+        }
+    })
+
+    if (isLoading) return <Loading></Loading>
+
     return (
         <div>
-            upcoming mealsssss
+            <h1 className='text-4xl text-[#034f1c] font-bold mb-10 mt-25 text-center'>All Upcoming Meals</h1>
+            <div className="mb-20 flex justify-between mx-24">
+                {
+                    upcomingMeals.map(meal => <UpcomingMealCard meal={meal}></UpcomingMealCard>)
+                }
+            </div>
         </div>
     );
 };

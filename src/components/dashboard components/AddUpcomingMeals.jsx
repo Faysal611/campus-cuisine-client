@@ -36,7 +36,7 @@ const AddUpcomingMeals = () => {
             <p className='text-4xl text-[#034f1c] font-bold mb-7'>Add and Publish Upcoming Meals</p>
 
             <div className='flex justify-end'>
-                <button onClick={() => setOpen(true)} className='bg-[#034f1c] text-white px-4 py-2 rounded-xl text-lg '>Add Upcoming Meal</button>
+                <button onClick={() => setOpen(true)} className='bg-[#034f1c] text-white px-4 py-2 rounded-xl text-lg cursor-pointer'>Add Upcoming Meal</button>
             </div>
             
             <div className="overflow-x-auto mt-6">

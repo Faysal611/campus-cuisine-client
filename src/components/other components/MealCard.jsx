@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 const MealCard = ({ meal }) => {
     return (
-        <div className="max-w-sm mx-auto font-[Ubuntu] bg-white rounded-2xl shadow-md overflow-hidden border border-gray-400 hover:shadow-lg transition-all duration-300">
+        <div className="max-w-sm font-[Ubuntu] bg-white rounded-2xl shadow-md overflow-hidden border border-gray-400 hover:shadow-lg transition-all duration-300">
             {/* Image */}
             <div className="p-3 pb-0">
                 <img

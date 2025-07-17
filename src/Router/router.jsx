@@ -21,6 +21,7 @@ import AdminProfile from "../components/dashboard components/AdminProfile";
 import AddUpcomingMeals from "../components/dashboard components/AddUpcomingMeals";
 import PaymentHistory from "../components/dashboard components/PaymentHistory";
 import ManageUsers from "../components/dashboard components/ManageUsers";
+import UpcomingMealCardDetails from "../components/other components/UpcomingMealCardDetails"
 
 export const router = createBrowserRouter([
     {
@@ -54,6 +55,10 @@ export const router = createBrowserRouter([
             {
                 path: "/meal/:id",
                 Component: MealDetail
+            },
+            {
+                path: "/upcoming/:id",
+                Component: UpcomingMealCardDetails
             }
         ]
     },
