@@ -1,12 +1,41 @@
-# React + Vite
+# 🏨 Hostel Management System (MERN Stack)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a **full-stack Hostel Management System** designed for university use. It enables administrators to manage student meals and food reviews efficiently, while allowing students to log in, view meals, and submit reviews. The system streamlines operations and enhances the hostel experience.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+### 👨‍🎓 Student Panel
+- Student login with Firebase Authentication
+- View daily meals
+- Submit, edit, or delete food reviews
+- Search and filter meals by category or price
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 👩‍💼 Admin Panel
+- View all registered students
+- Add, update, or delete meals
+- Manage food reviews
+- Monitor student feedback
+
+---
+
+## 🛠 Tech Stack
+
+| Layer         | Technology                     |
+|---------------|-------------------------------|
+| Frontend      | React.js, Tailwind CSS, Material UI, React Icons |
+| Backend       | Node.js, Express.js            |
+| Database      | MongoDB (Atlas)                |
+| Authentication| Firebase Auth                  |
+| State Mgmt    | React Context, React Query     |
+
+---
+
+## 📦 Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/hostel-management-system.git
+cd hostel-management-system

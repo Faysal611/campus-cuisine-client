@@ -19,7 +19,7 @@ const UpcomingMealDetail = () => {
     useEffect(() => {
         const fetchMeal = async () => {
             const { data } = await axiosInstance.get(`/upcomingMeal/${id}`);
-            const {data:profile} = await axiosInstance.get(`/getUser?email=${user.email}`)
+            const {data:profile} = await axiosInstance.get(`/getUser?email=${user?.email}`)
             setProfile(profile)
             setMeal(data);
             if (data?.likedUsers.includes(user.email)) {
@@ -73,7 +73,7 @@ const UpcomingMealDetail = () => {
             </div>
             <div className='mt-15 w-[80%]'>
                 <p><strong>Category:</strong> {meal.category}</p>
-                <p><strong>Posted by:</strong> {meal.email}</p>
+                <p><strong>Distributor name:</strong> {meal.email}</p>
                 <p><strong>Posted on:</strong> {meal.date}</p>
                 <p className='my-4 w-[70%]'><strong>Description:</strong> {meal.description}</p>
                 <p><strong>Ingredients:</strong></p>
@@ -87,7 +87,7 @@ const UpcomingMealDetail = () => {
                     <button onClick={handleLike} className={`bg-pink-600 flex gap-2 items-center hover:bg-pink-700 text-white py-2 px-4 rounded ${alreadyLiked ? "cursor-not-allowed opacity-70" : ""}`}>
                         <FaRegHeart size={25} /> <span>Like ({likeCount})</span>
                     </button>
-                    <button onClick={handleRequest} className='bg-[#034f39] hover:bg-green-900 text-white py-2 px-4 rounded'>
+                    <button disabled={true} onClick={handleRequest} className='bg-[#034f39] disabled:cursor-not-allowed hover:bg-green-900 text-white py-2 px-4 rounded'>
                         🍽 Request Meal
                     </button>
                 </div>

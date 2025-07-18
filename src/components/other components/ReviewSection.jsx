@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import { axiosInstance } from '../../axios/axios';
 import { AllContext } from '../../context/CreateContext';
 import { Rating } from '@mui/material';
+import toast from 'react-hot-toast';
 
 const ReviewSection = ({ mealId }) => {
     const [reviews, setReviews] = useState([]);
@@ -24,7 +25,11 @@ const ReviewSection = ({ mealId }) => {
 
     const handleSubmit = async () => {
         if (!user) {
-            alert("Please login to post a review.");
+            toast.error("Please login to like", {
+                style: {
+                    border: "1px solid gray"
+                }
+            });
             return;
         }
         if (!text.trim()) return;
@@ -58,7 +63,7 @@ const ReviewSection = ({ mealId }) => {
                 <Rating onChange={handleChange} value={star} name="size-large" defaultValue={2} size="large" />
                 <button
                     onClick={handleSubmit}
-                    className="mt-2 bg-[#034f39] hover:bg-green-900 text-white font-semibold px-5 py-2 rounded-lg transition duration-300"
+                    className="mt-2 cursor-pointer bg-[#034f39] hover:bg-green-900 text-white font-semibold px-5 py-2 rounded-lg transition duration-300"
                 >
                     Post Review
                 </button>

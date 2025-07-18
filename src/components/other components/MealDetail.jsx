@@ -12,10 +12,13 @@ const MealDetail = () => {
     const [likeCount, setLikeCount] = useState(0);
     const { user } = useContext(AllContext); // assuming you have user context
     const [alreadyLiked, setAlreadyLiked] = useState(false);
+    const [profile, setProfile] = useState({});
 
     useEffect(() => {
         const fetchMeal = async () => {
             const { data } = await axiosInstance.get(`/meal/${id}`);
+            const { data: profile } = await axiosInstance.get(`/getUser?email=${user?.email}`)
+            setProfile(profile)
             setMeal(data);
             if (data?.likedUsers.includes(user.email)) {
                 setAlreadyLiked(true)
@@ -24,7 +27,14 @@ const MealDetail = () => {
         };
         fetchMeal();
     }, [id, user, likeCount]);
-    
+
+    useEffect(() => {
+        window.scroll({
+            top: 0,
+            behavior: "smooth"
+        })
+    }, [])
+
     const handleLike = async () => {
         if (!user) return toast.error("Please login to like", {
             style: {
@@ -43,7 +53,18 @@ const MealDetail = () => {
     };
 
     const handleRequest = async () => {
-        if (!user) return alert("Please login to request the meal");
+        if (!user) return toast.error("Please login to request meal", {
+            style: {
+                border: "1px solid gray"
+            }
+        });
+
+        if (profile.badge === "none") return toast.error("Please subscribe to request meal", {
+            style: {
+                border: "1px solid gray"
+            }
+        });
+
         const response = await axiosInstance.post('/mealRequest', {
             mealId: id,
             userEmail: user.email,
@@ -62,7 +83,7 @@ const MealDetail = () => {
             </div>
             <div className='mt-15 w-[80%]'>
                 <p><strong>Category:</strong> {meal.category}</p>
-                <p><strong>Posted by:</strong> {meal.email}</p>
+                <p><strong>Distributor name:</strong> {meal.email}</p>
                 <p><strong>Posted on:</strong> {meal.date}</p>
                 <p className='my-4 w-[70%]'><strong>Description:</strong> {meal.description}</p>
                 <p><strong>Ingredients:</strong></p>

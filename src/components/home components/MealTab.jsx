@@ -62,14 +62,16 @@ const MealTab = () => {
             <p className='text-5xl font-bold text-[#034f1c]'>Checkout Today's Meals!</p>
             
             <div className='flex items-center mt-9 mx-5'>
+                
                 <div className='flex flex-col gap-12'>
                     <div ref={allMealsRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>All Meals</div>
                     <div ref={breakfastRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Breakfast</div>
                     <div ref={lunchRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Lunch</div>
                     <div ref={dinnerRef} onClick={handleSelect} className='bg-[#034f1c] text-xl duration-200 rounded-bl-2xl rounded-tl-2xl text-white px-4 py-3 cursor-pointer'>Dinner</div>
                 </div>
-                <div className='bg-[#034f1c] w-[88%] h-[490px] rounded-2xl'>
-                    <div className='flex gap-10 justify-center relative top-1/2 -translate-y-1/2'>
+                <div className='bg-[#034f1c] w-[88%] h-[550px] rounded-2xl'>
+                    <p className='text-2xl font-medium text-white mt-7 ml-24'>{selected}</p>
+                    <div className='flex gap-10 justify-center relative top-[43%] -translate-y-1/2'>
                         {allMeals.map(meal => <HomeMealCard meal={meal}></HomeMealCard>)}
                     </div>
                     

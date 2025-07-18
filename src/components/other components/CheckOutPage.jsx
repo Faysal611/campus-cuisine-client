@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { useParams } from 'react-router';
 import { AllContext } from '../../context/CreateContext';
 import { FaCrown, FaGem, FaStar } from 'react-icons/fa';
@@ -12,6 +12,13 @@ const CheckOutPage = () => {
     const {tier} = useParams();
     const {packages} = useContext(AllContext);
     const pkg = packages.find(data => data.title.toLowerCase() === tier)
+
+        useEffect(() => {
+            window.scroll({
+                top: 0,
+                behavior: "smooth"
+            })
+        }, [])
 
     return (
         <div>

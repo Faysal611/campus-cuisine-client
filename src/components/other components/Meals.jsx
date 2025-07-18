@@ -9,7 +9,7 @@ const Meals = () => {
     const [min, setMin] = useState(null)
     const [max, setMax] = useState(null)
     const [filterApplied, setFilterApplied] = useState(false)
-    const [searchText, setSearchText] = useState(null)
+    const [searchText, setSearchText] = useState("")
     const [categoryChecked, setCategoryChecked] = useState({
         breakfast: false,
         lunch: false,
@@ -20,24 +20,14 @@ const Meals = () => {
     const [hasMore, setHasMore] = useState(true);
 
 
-    const filterObj = {
-        min,
-        max,
-        searchText,
-        categoryChecked,
-        filterApplied,
-        page: page,
-        limit: 8
-    }
-
     const handleCategory = (e) => {
         const { id, checked } = e.target
         setFilterApplied(true)
-        setCategoryChecked(prev => {
-            prev[id] = checked
-            console.log(prev)
-            return prev
-        })
+        setCategoryChecked(prev => ({
+            ...prev,
+            [id]: checked
+        }));
+
     }
 
     const handleSubmit = () => {
@@ -58,6 +48,16 @@ const Meals = () => {
     }, []);
 
     const fetchMeals = async (page, reset) => {
+        const filterObj = {
+            min,
+            max,
+            searchText,
+            categoryChecked,
+            filterApplied,
+            page: page,
+            limit: 8
+        }
+
         const {data} = await axiosInstance.post("/allMeals", filterObj)
 
         const {data:fetchedMeals, hasMore:fetchedHasMore} = data;

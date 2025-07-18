@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axios/axios";
 import Loading from "../shared components/Loading";
 import UpcomingMealCard from "./UpcomingMealCard";
+import { useEffect } from "react";
 
 
 const UpcomingMeals = () => {
@@ -12,6 +13,13 @@ const UpcomingMeals = () => {
             return data;
         }
     })
+
+        useEffect(() => {
+            window.scroll({
+                top: 0,
+                behavior: "smooth"
+            })
+        }, [])
 
     if (isLoading) return <Loading></Loading>
 

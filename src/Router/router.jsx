@@ -23,6 +23,7 @@ import PaymentHistory from "../components/dashboard components/PaymentHistory";
 import ManageUsers from "../components/dashboard components/ManageUsers";
 import UpcomingMealCardDetails from "../components/other components/UpcomingMealCardDetails"
 import LogIn from "../components/auth components/LogIn";
+import Private from "../components/shared components/Private";
 
 export const router = createBrowserRouter([
     {
@@ -55,7 +56,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/checkout/:tier",
-                Component: CheckOutPage
+                element: <Private>
+                    <CheckOutPage></CheckOutPage>
+                </Private>
             },
             {
                 path: "/meal/:id",
