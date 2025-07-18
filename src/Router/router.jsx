@@ -24,7 +24,7 @@ import ManageUsers from "../components/dashboard components/ManageUsers";
 import UpcomingMealCardDetails from "../components/other components/UpcomingMealCardDetails"
 import LogIn from "../components/auth components/LogIn";
 import Private from "../components/shared components/Private";
-
+import About from "../components/home components/About"
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -53,6 +53,10 @@ export const router = createBrowserRouter([
             {
                 path: "/contact",
                 Component: Contact
+            },
+            {
+                path: "/about",
+                Component: About
             },
             {
                 path: "/checkout/:tier",

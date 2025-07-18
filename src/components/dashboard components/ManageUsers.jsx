@@ -3,6 +3,7 @@ import { axiosInstance } from '../../axios/axios';
 import { useQuery } from '@tanstack/react-query';
 import Loading from '../shared components/Loading';
 import { FaCrown, FaUserShield } from 'react-icons/fa';
+import toast from 'react-hot-toast';
 
 const ManageUsers = () => {
     const [selected, setSelected] = useState("");
@@ -28,7 +29,13 @@ const ManageUsers = () => {
 
     const onMakeAdmin = async (user) => {
         const {data} = await axiosInstance.patch(`/makeAdmin/${user.email}`)
-        console.log(data)
+        if(data.acknowledged) {
+            toast.success("Role changed to admin", {
+                style: {
+                    border: "1px solid gray"
+                }
+            })
+        }
         refetch()
     }
 

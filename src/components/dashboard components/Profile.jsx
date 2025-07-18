@@ -3,7 +3,7 @@ import { FaCrown } from "react-icons/fa";
 import { axiosInstance } from '../../axios/axios';
 import Loading from '../shared components/Loading';
 import { AllContext } from '../../context/CreateContext';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate} from 'react-router';
 
 const ProfileCard = () => {
     const [user, setUser] = useState(null);
