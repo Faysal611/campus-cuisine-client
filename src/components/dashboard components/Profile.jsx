@@ -3,10 +3,12 @@ import { FaCrown } from "react-icons/fa";
 import { axiosInstance } from '../../axios/axios';
 import Loading from '../shared components/Loading';
 import { AllContext } from '../../context/CreateContext';
+import { Navigate, useNavigate } from 'react-router';
 
 const ProfileCard = () => {
     const [user, setUser] = useState(null);
     const { isLoading, user: contextUser } = useContext(AllContext);
+    const [profile, setProfile] = useState({});
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -23,6 +25,14 @@ const ProfileCard = () => {
         fetchUser();
     }, [contextUser]); // ✅ re-run when contextUser is ready
 
+    useEffect(() => {
+        const fetch = async() => {
+            const { data: profile } = await axiosInstance.get(`/getUser?email=${user?.email}`)
+            setProfile(profile)
+        }
+        fetch()
+    }, [profile])
+
     const badgeColors = {
         Silver: 'text-gray-400 border-gray-400',
         Gold: 'text-yellow-500 border-yellow-500',
@@ -32,6 +42,7 @@ const ProfileCard = () => {
     const badgeColorClass = badgeColors[user?.badge] || 'text-gray-500 border-gray-500';
 
     if (isLoading || !user) return <Loading />; // ✅ render loading correctly
+    if(profile) return <Navigate to={"/dashboard/adminprofile"}></Navigate>
 
     return (
         
