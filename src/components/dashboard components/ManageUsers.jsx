@@ -14,7 +14,6 @@ const ManageUsers = () => {
         const formData = new FormData(e.target);
         const filter = Object.fromEntries(formData.entries());
         const {data} = await axiosInstance.post("/getUser", filter)
-        console.log(data)
         setUserData(data)
     }
 

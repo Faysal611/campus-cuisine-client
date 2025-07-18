@@ -38,7 +38,6 @@ const ContextProvider = ({ children }) => {
         }
         catch (err) {
             toast(err)
-            console.log(err)
         }
     }
 
@@ -65,7 +64,6 @@ const ContextProvider = ({ children }) => {
         })
         .catch((error) => {
             toast.error("Error occured!")
-            console.log(error)
         })
     }
 

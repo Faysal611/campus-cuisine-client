@@ -42,7 +42,7 @@ const ProfileCard = () => {
     const badgeColorClass = badgeColors[user?.badge] || 'text-gray-500 border-gray-500';
 
     if (isLoading || !user) return <Loading />; // ✅ render loading correctly
-    if(profile) return <Navigate to={"/dashboard/adminprofile"}></Navigate>
+    if(profile.role === "admin") return <Navigate to={"/dashboard/adminprofile"}></Navigate>
 
     return (
         

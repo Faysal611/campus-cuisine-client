@@ -43,13 +43,11 @@ const CheckoutForm = ({ color, amount, pkgTitle }) => {
             })
 
             if (error) {
-                console.log(error)
                 setErrorText(error.message)
                 setProcessing(false)
             } else if (paymentIntent.status === "succeeded") {
                 await axiosInstance.post("/paymentHistory", {email: user.email,pkgTitle})
                 const {data} = await axiosInstance.patch(`/updateBadge?badge=${pkgTitle}&email=${user.email}`)
-                console.log(data)
                 setProcessing(false)
                 setErrorText("")
                 toast.success("Payment Successful!")
@@ -57,7 +55,6 @@ const CheckoutForm = ({ color, amount, pkgTitle }) => {
 
         } catch (err) {
             toast.error(err.message)
-            console.log(err)
             setProcessing(false)
         }
     };
