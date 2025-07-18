@@ -22,6 +22,7 @@ import AddUpcomingMeals from "../components/dashboard components/AddUpcomingMeal
 import PaymentHistory from "../components/dashboard components/PaymentHistory";
 import ManageUsers from "../components/dashboard components/ManageUsers";
 import UpcomingMealCardDetails from "../components/other components/UpcomingMealCardDetails"
+import LogIn from "../components/auth components/LogIn";
 
 export const router = createBrowserRouter([
     {
@@ -43,6 +44,10 @@ export const router = createBrowserRouter([
             {
                 path: "/signup",
                 Component: SignUp
+            },
+            {
+                path: "/login",
+                Component: LogIn
             },
             {
                 path: "/contact",

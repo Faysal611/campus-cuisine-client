@@ -83,8 +83,9 @@ const ManageUsers = () => {
                                 <td className="py-3 px-4 text-center">
                                     <div className='flex justify-center'>
                                         <button
+                                        disabled={user.role === "admin" ? true : false}
                                             onClick={() => onMakeAdmin(user)}
-                                            className="flex items-center gap-2 bg-[#034f1c] text-white px-4 py-1 rounded hover:bg-green-700 transition"
+                                            className="flex items-center gap-2 bg-[#034f1c] text-white px-4 py-1 rounded hover:bg-green-700 transition disabled:cursor-not-allowed disabled:bg-gray-700"
                                         >
                                             <FaUserShield /> Make Admin
                                         </button>

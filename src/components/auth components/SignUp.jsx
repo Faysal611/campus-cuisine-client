@@ -3,6 +3,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { upload } from '../../utils/upload';
 import { AllContext } from '../../context/CreateContext';
 import { addUserToDB } from '../../utils/addUser';
+import { Link } from 'react-router';
 
 const Signup = () => {
     const [imageName, setImageName] = useState(null);
@@ -101,6 +102,7 @@ const Signup = () => {
                             Sign Up
                         </button>
                     </form>
+                    <p>Already Have An Account? <Link to={"/login"} className='text-green-600 font-semibold underline'> Log In</Link></p>
 
                     <div className="flex items-center gap-2">
                         <div className="flex-grow h-px bg-gray-300" />

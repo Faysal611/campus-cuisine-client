@@ -38,7 +38,6 @@ const UpcomingMealDetail = () => {
                 border: "1px solid gray"
             }
         });
-        console.log(profile)
 
         if (profile.badge === "none") return toast.error("Please Subscribe to like", {
             style: {

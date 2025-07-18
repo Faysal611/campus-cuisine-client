@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AllContext } from './CreateContext';
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
 import { auth } from '../../firebase.config';
 import toast from 'react-hot-toast';
 import { FaCrown, FaGem, FaStar } from 'react-icons/fa';
@@ -69,6 +69,10 @@ const ContextProvider = ({ children }) => {
         })
     }
 
+    const handleLogIn = (email, password) => {
+        return signInWithEmailAndPassword(auth, email, password)
+    }
+
     const packages = [
             {
                 title: "Silver",
@@ -105,7 +109,8 @@ const ContextProvider = ({ children }) => {
         isLoading,
         handleSignUp,
         googleSignUp,
-        packages
+        packages,
+        handleLogIn
     }
 
     return (

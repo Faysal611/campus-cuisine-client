@@ -5,6 +5,7 @@ import { Outlet, useLocation } from 'react-router';
 import Banner from '../components/home components/Banner';
 import { AllContext } from '../context/CreateContext';
 import Loading from '../components/shared components/Loading';
+import FAQ from '../components/home components/FAQ';
 
 const DefaultLayout = () => {
     const location = useLocation();
@@ -21,6 +22,7 @@ const DefaultLayout = () => {
             <div className='max-w-[96%] mx-auto'>
                 <Outlet></Outlet>
             </div>
+            <FAQ></FAQ>
             <Footer></Footer>
         </div>
     );
