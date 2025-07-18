@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 import { CiSearch } from "react-icons/ci";
 import { axiosInstance } from '../../axios/axios';
 import MealCard from './MealCard';
 import Loading from "../shared components/Loading";
+import InfiniteScroll from 'react-infinite-scroll-component';
 
 const Meals = () => {
     const [min, setMin] = useState(null)
@@ -15,13 +15,19 @@ const Meals = () => {
         lunch: false,
         dinner: false,
     })
+    const [meals, setMeals] = useState([]);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
+
 
     const filterObj = {
         min,
         max,
         searchText,
         categoryChecked,
-        filterApplied
+        filterApplied,
+        page: page,
+        limit: 8
     }
 
     const handleCategory = (e) => {
@@ -35,17 +41,10 @@ const Meals = () => {
     }
 
     const handleSubmit = () => {
-        refetch()
-    }
-
-    const { data, isLoading, refetch } = useQuery({
-        queryKey: ["meals"],
-        queryFn: async () => {
-            const { data } = await axiosInstance.post("/allMeals", filterObj)
-            console.log(data)
-            return data;
-        }
-    })
+        setMeals([]);
+        setPage(1);
+        fetchMeals(1, true);
+    };
 
     useEffect(() => {
         window.scroll({
@@ -54,7 +53,18 @@ const Meals = () => {
         })
     }, [])
 
-    if (isLoading) return <Loading></Loading>;
+    useEffect(() => {
+        fetchMeals(1, true); // Load first page on mount
+    }, []);
+
+    const fetchMeals = async (page, reset) => {
+        const {data} = await axiosInstance.post("/allMeals", filterObj)
+
+        const {data:fetchedMeals, hasMore:fetchedHasMore} = data;
+        setMeals(prev => reset ? fetchedMeals : [...prev,...fetchedMeals])
+        setHasMore(fetchedHasMore)
+        setPage(page + 1)
+    }
 
     return (
         <div>
@@ -92,11 +102,20 @@ const Meals = () => {
                         }} type="text" placeholder='search' className='border focus:outline-[#034f39] rounded-tl-lg rounded-bl-lg border-gray-400 pl-2 h-10 w-[300px]' />
                         <button onClick={handleSubmit} className='flex gap-2 bg-[#034f39] h-10 items-center px-3 rounded-tr-lg rounded-br-lg text-white'><CiSearch size={25} /><span className='text-xl'>Search</span></button>
                     </div>
-                    <div className='grid grid-cols-4 gap-x-5 gap-y-7 p-7'>
-                        {
-                            data.map(meal => <MealCard meal={meal}></MealCard>)
-                        }
-                    </div>
+                    <InfiniteScroll
+                        dataLength={meals.length}
+                        next={() => fetchMeals(page)}
+                        hasMore={hasMore}
+                        loader={<p className='text-center text-[#034f39] font-semibold'>Loading more meals...</p>}
+                        endMessage={<p className='text-center text-gray-400'>You have seen all meals</p>}
+                    >
+                        <div className='grid grid-cols-4 gap-x-5 gap-y-7 p-7'>
+                            {meals.map(meal => (
+                                <MealCard key={meal._id} meal={meal} />
+                            ))}
+                        </div>
+                    </InfiniteScroll>
+
                 </div>
             </div>
         </div>
