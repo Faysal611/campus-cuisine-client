@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const axiosInstance = axios.create({
-    baseURL: "https://campus-cuisine-server.vercel.app",
+    baseURL: "http://localhost:3000",
     headers: {
         "Content-Type": "application/json"
     }

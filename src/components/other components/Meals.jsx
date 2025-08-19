@@ -44,7 +44,7 @@ const Meals = () => {
     }, [])
 
     useEffect(() => {
-        fetchMeals(1, true); // Load first page on mount
+        fetchMeals(1, true);
     }, []);
 
     const fetchMeals = async (page, reset) => {
@@ -66,9 +66,10 @@ const Meals = () => {
         setPage(page + 1)
     }
 
+
     return (
         <div>
-            <h1 className='text-4xl text-center mt-5 font-bold text-[#034f39]'>All Available Meals</h1>
+            <h1 className='text-4xl text-center mt-15 font-bold text-[#034f39]'>All Available Meals</h1>
             <div className='my-5 flex'>
                 <div className='w-[10%]'>
                     <div className='my-8'>
@@ -106,10 +107,10 @@ const Meals = () => {
                         dataLength={meals.length}
                         next={() => fetchMeals(page)}
                         hasMore={hasMore}
-                        loader={<p className='text-center text-[#034f39] font-semibold'>Loading more meals...</p>}
+                        loader={<Loading height='70svh'></Loading>}
                         endMessage={<p className='text-center text-gray-400'>You have seen all meals</p>}
                     >
-                        <div className='grid grid-cols-4 gap-x-5 gap-y-7 p-7'>
+                        <div className='grid grid-cols-4 gap-x-7 gap-y-9 p-7'>
                             {meals.map(meal => (
                                 <MealCard key={meal._id} meal={meal} />
                             ))}

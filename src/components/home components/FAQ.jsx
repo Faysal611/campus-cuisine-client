@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { FaQuestionCircle } from 'react-icons/fa';
+import { Fade } from 'react-awesome-reveal';
 
 const faqData = [
     {
@@ -35,26 +36,28 @@ const faqData = [
 
 const FAQ = () => {
     return (
-        <div className='my-30 relative left-4'>
-            <Container maxWidth="lg" sx={{ my: 6 }}>
-                <Typography variant="h4" align="center" gutterBottom color="#034f39" fontWeight="bold">
-                    <FaQuestionCircle style={{ marginRight: '10px' }} />
-                    Frequently Asked Questions
-                </Typography>
-                <Box mt={4}>
-                    {faqData.map((item, index) => (
-                        <Accordion key={index} sx={{ mb: 2 }}>
-                            <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`faq-content-${index}`} id={`faq-header-${index}`}>
-                                <Typography fontWeight="bold">{item.question}</Typography>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                                <Typography>{item.answer}</Typography>
-                            </AccordionDetails>
-                        </Accordion>
-                    ))}
-                </Box>
-            </Container>
-        </div>
+        <Fade triggerOnce delay={50}>
+            <div className='my-30 relative left-4'>
+                <Container maxWidth="lg" sx={{ my: 6 }}>
+                    <Typography variant="h4" align="center" gutterBottom color="#034f39" fontWeight="bold">
+                        <FaQuestionCircle style={{ marginRight: '10px' }} />
+                        Frequently Asked Questions
+                    </Typography>
+                    <Box mt={4}>
+                        {faqData.map((item, index) => (
+                            <Accordion key={index} sx={{ mb: 2 }}>
+                                <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`faq-content-${index}`} id={`faq-header-${index}`}>
+                                    <Typography fontWeight="bold">{item.question}</Typography>
+                                </AccordionSummary>
+                                <AccordionDetails>
+                                    <Typography>{item.answer}</Typography>
+                                </AccordionDetails>
+                            </Accordion>
+                        ))}
+                    </Box>
+                </Container>
+            </div>
+        </Fade>
     );
 };
 

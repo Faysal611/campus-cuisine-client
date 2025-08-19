@@ -32,11 +32,13 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                Component: HomeLayout
+                Component: HomeLayout,
+                hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: "/meals",
-                Component: Meals
+                Component: Meals,
+                hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: "/upcomingMeals",
@@ -66,7 +68,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/meal/:id",
-                Component: MealDetail
+                Component: MealDetail,
             },
             {
                 path: "/upcoming/:id",

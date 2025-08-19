@@ -5,6 +5,7 @@ import { useParams } from 'react-router';
 import toast from 'react-hot-toast';
 import ReviewSection from './ReviewSection';
 import { FaRegHeart } from "react-icons/fa";
+import Loading from '../shared components/Loading';
 
 const MealDetail = () => {
     const { id } = useParams(); // URL param (e.g. /meal/:id)
@@ -13,6 +14,7 @@ const MealDetail = () => {
     const { user } = useContext(AllContext); // assuming you have user context
     const [alreadyLiked, setAlreadyLiked] = useState(false);
     const [profile, setProfile] = useState({});
+
 
     useEffect(() => {
         const fetchMeal = async () => {
@@ -73,15 +75,15 @@ const MealDetail = () => {
         if (response.data.acknowledged) toast.success("Meal request sent!");
     };
 
-    if (!meal) return <p>Loading...</p>;
+    if (!meal) return <Loading></Loading>;
 
     return (
-        <div className='mx-auto p-5 gap-5 flex justify-center mt-10 mb-20'>
+        <div className='mx-auto p-5 flex justify-center mt-10 mb-20'>
             <div className='w-full'>
                 <h1 className='text-5xl font-bold text-[#034f39]'>{meal.title}</h1>
-                <img className='w-full max-h-96 object-cover my-4 rounded-xl' src={meal.imageUrl} alt={meal.title} />
+                <img className='w-full outline outline-gray-400 max-h-96 object-cover my-4 rounded-xl' src={meal.imageUrl} alt={meal.title} />
             </div>
-            <div className='mt-15 w-[80%]'>
+            <div className='mt-15 w-full ml-5'>
                 <p><strong>Category:</strong> {meal.category}</p>
                 <p><strong>Distributor name:</strong> {meal.email}</p>
                 <p><strong>Posted on:</strong> {meal.date}</p>

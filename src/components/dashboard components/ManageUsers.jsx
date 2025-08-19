@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import Loading from '../shared components/Loading';
 import { FaCrown, FaUserShield } from 'react-icons/fa';
 import toast from 'react-hot-toast';
+import { MdOutlineWorkspacePremium } from "react-icons/md";
 
 const ManageUsers = () => {
     const [selected, setSelected] = useState("");
@@ -78,12 +79,12 @@ const ManageUsers = () => {
                                 <td className="py-3 px-4">{user.email}</td>
                                 <td className="py-3 px-4 font-semibold text-[#034f1c]">
                                     <span className="flex items-center gap-1">
-                                        <FaCrown className="text-yellow-500" /> {user.badge}
+                                        <MdOutlineWorkspacePremium size={25} className="text-yellow-500" /> {user.badge}
                                     </span>
                                 </td>
                                 <td className="py-3 px-4 font-semibold text-[#034f1c]">
                                     <span className="flex items-center gap-1">
-                                        <FaCrown className="text-yellow-500" /> {user.role}
+                                        <FaCrown size={20} className="text-yellow-500" /> {user.role}
                                     </span>
                                 </td>
                                 <td className="py-3 px-4 text-center">
@@ -91,7 +92,7 @@ const ManageUsers = () => {
                                         <button
                                         disabled={user.role === "admin" ? true : false}
                                             onClick={() => onMakeAdmin(user)}
-                                            className="flex items-center gap-2 bg-[#034f1c] text-white px-4 py-1 rounded hover:bg-green-700 transition disabled:cursor-not-allowed disabled:bg-gray-700"
+                                            className="flex cursor-pointer items-center gap-2 bg-[#034f1c] text-white px-4 py-1 rounded hover:bg-green-700 transition disabled:cursor-not-allowed disabled:bg-gray-500"
                                         >
                                             <FaUserShield /> Make Admin
                                         </button>

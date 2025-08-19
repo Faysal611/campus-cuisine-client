@@ -1,4 +1,5 @@
 import React from 'react';
+import { Fade } from 'react-awesome-reveal';
 import { FaCrown, FaGem, FaStar } from 'react-icons/fa';
 import { Link } from 'react-router';
 
@@ -35,37 +36,39 @@ const PremiumCards = () => {
     ];
 
     return (
-        <div className="max-w-6xl mx-auto mt-[230px] mb-32 px-6">
-            <h2 className="text-4xl font-bold text-center text-[#034f1c] mb-12">Upgrade to Premium</h2>
-            <div className="grid md:grid-cols-3 gap-10">
-                {packages.map((pkg) => (
+        <Fade triggerOnce delay={50}>
+            <div className="max-w-[1150px] mx-auto mt-[320px] mb-32 px-6">
+                <h2 className="text-4xl font-bold text-center text-[#034f1c] mb-12">Upgrade to Premium</h2>
+                <div className="grid md:grid-cols-3 gap-15">
+                    {packages.map((pkg) => (
 
-                    <div key={pkg.title} className={`rounded-2xl shadow-xl border-3 ${pkg.border} ${pkg.bg} p-8 flex flex-col items-center`}>
-                        {pkg.icon}
-                        <h3 className="text-2xl font-bold text-[#034f1c] mt-4">{pkg.title}</h3>
-                        <p className="text-xl font-semibold text-gray-700 mt-2">{pkg.price}</p>
-                        <ul className="mt-4 text-gray-600 space-y-2 text-sm text-center">
-                            {pkg.features.map((feature, idx) => (
-                                <li key={idx} className='text-lg'>✓ {feature}</li>
-                            ))}
-                        </ul>
-                        <Link to={`/checkout/${pkg.title.toLowerCase()}`}>
-                            <button onMouseEnter={(e) => {
-                                e.target.style.backgroundColor = "white";
-                                e.target.style.color = pkg.color;
-                                e.target.style.border = `1px solid ${pkg.color}`
-                            }}
-                                onMouseOut={(e) => {
-                                    e.target.style.backgroundColor = pkg.color;
-                                    e.target.style.color = "white";
+                        <div key={pkg.title} className={`rounded-2xl shadow-xl border-3 ${pkg.border} ${pkg.bg} p-8 flex flex-col items-center`}>
+                            {pkg.icon}
+                            <h3 className="text-2xl font-bold text-[#034f1c] mt-4">{pkg.title}</h3>
+                            <p className="text-xl font-semibold text-gray-700 mt-2">{pkg.price}</p>
+                            <ul className="mt-4 text-gray-600 space-y-2 text-sm text-center">
+                                {pkg.features.map((feature, idx) => (
+                                    <li key={idx} className='text-lg'>✓ {feature}</li>
+                                ))}
+                            </ul>
+                            <Link to={`/checkout/${pkg.title.toLowerCase()}`}>
+                                <button onMouseEnter={(e) => {
+                                    e.target.style.backgroundColor = "white";
+                                    e.target.style.color = pkg.color;
                                     e.target.style.border = `1px solid ${pkg.color}`
-                                }} style={{ backgroundColor: pkg.color, border: `1px solid ${pkg.color}`, color: "white" }} className={`mt-6 px-6 py-2 rounded-lg cursor-pointer transition-all`}>
-                                Choose {pkg.title}
-                            </button></Link>
-                    </div>
-                ))}
+                                }}
+                                    onMouseOut={(e) => {
+                                        e.target.style.backgroundColor = pkg.color;
+                                        e.target.style.color = "white";
+                                        e.target.style.border = `1px solid ${pkg.color}`
+                                    }} style={{ backgroundColor: pkg.color, border: `1px solid ${pkg.color}`, color: "white" }} className={`mt-6 px-6 py-2 rounded-lg cursor-pointer transition-all`}>
+                                    Choose {pkg.title}
+                                </button></Link>
+                        </div>
+                    ))}
+                </div>
             </div>
-        </div>
+        </Fade>
     );
 };
 

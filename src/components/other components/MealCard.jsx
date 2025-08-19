@@ -4,65 +4,58 @@ import { Link } from 'react-router';
 
 const MealCard = ({ meal }) => {
     return (
-        <div className="max-w-sm font-[Ubuntu] bg-white rounded-2xl shadow-md overflow-hidden border border-gray-400 hover:shadow-lg transition-all duration-300">
+        <div className="max-w-sm font-[Ubuntu] bg-white rounded-2xl shadow-[0_5px_20px_gray] overflow-hidden border border-gray-200 hover:shadow-xl transition-all duration-300">
+
             {/* Image */}
-            <div className="p-3 pb-0">
+            <div className="relative group">
                 <img
                     src={meal.imageUrl}
                     alt={meal.title}
-                    className="w-full h-44 object-cover rounded-xl"
+                    className="w-full h-48 object-cover rounded-t-2xl transform group-hover:scale-105 transition duration-500"
                 />
+                <span className="absolute top-3 left-3 bg-blue-100 text-blue-700 text-sm font-medium px-2 py-0.5 rounded-full capitalize">
+                    {meal.category}
+                </span>
             </div>
 
             {/* Content */}
-            <div className="px-4 pb-4 pt-2 space-y-3">
-                <hr className="border-gray-200" />
+            <div className="px-4 py-3 space-y-3">
 
-                {/* Title + Category */}
-                <div className="flex justify-between items-center">
-                    <h2 className="text-lg font-semibold text-gray-800">{meal.title}</h2>
-                    <span className="text-[10px] font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full capitalize">
-                        {meal.category}
-                    </span>
-                </div>
-
-                <hr className="border-gray-200" />
+                {/* Title */}
+                <h2 className="text-lg font-semibold text-gray-800 line-clamp-1">
+                    {meal.title}
+                </h2>
 
                 {/* Description */}
                 <p className="text-gray-600 text-xs leading-snug line-clamp-3">
                     {meal.description}
                 </p>
 
-                <hr className="border-gray-200" />
-
                 {/* Rating + Price */}
-                <div className="flex justify-between items-center text-sm">
-                    <div className="flex items-center gap-1 text-yellow-600 font-medium">
-                        <FaStar className="text-yellow-400 text-xs" />
-                        {meal.rating}
+                <div className="flex justify-between items-center">
+                    <div className="flex gap-1 text-yellow-600 font-medium">
+                        <FaStar className="text-yellow-400" size={19} />
+                        <span>{meal.rating}</span>
                     </div>
-                    <div className="font-semibold text-green-600">${meal.price}</div>
+                    <div className="font-semibold text-[#034f39]">${meal.price}</div>
                 </div>
 
-                <hr className="border-gray-200" />
-
                 {/* Date + Button */}
-                <div className="flex justify-between items-center">
-                    <span className="text-[10px] text-gray-400">
+                <div className="flex justify-between items-center pt-2">
+                    <span className="text-[12px] text-gray-500">
                         {new Date(meal.date).toLocaleDateString()}
                     </span>
                     <Link to={`/meal/${meal._id}`}>
-                        <button
-                            className="bg-[#034f39] text-white text-xs px-3 py-1 rounded-full hover:bg-[#04684e] transition-all duration-300 shadow-sm"
-                        >
+                        <button className="bg-[#034f39] text-white text-xs px-4 py-1.5 rounded-full shadow-md hover:bg-[#04684e] hover:shadow-lg transform hover:scale-105 transition-all duration-300">
                             View Details
-                        </button></Link>
+                        </button>
+                    </Link>
                 </div>
             </div>
 
             {/* Like Button */}
-            <div className="flex justify-end items-center p-3 border-t">
-                <button className="flex items-center gap-1 text-red-500 hover:text-red-600 text-sm transition duration-200 hover:scale-105">
+            <div className="flex justify-end items-center p-3 border-t bg-gray-50">
+                <button className="flex items-center gap-1 text-red-500 hover:text-red-600 text-sm font-medium transition transform hover:scale-110">
                     <FaHeart className="text-base" /> {meal.like}
                 </button>
             </div>
