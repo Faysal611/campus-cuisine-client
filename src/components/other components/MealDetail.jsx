@@ -80,7 +80,7 @@ const MealDetail = () => {
     return (
         <div className='mx-auto p-5 flex justify-center mt-10 mb-20'>
             <div className='w-full'>
-                <h1 className='text-5xl font-bold text-[#034f39]'>{meal.title}</h1>
+                <h1 className='text-5xl font-bold text-[#034f39] w-max'>{meal.title}</h1>
                 <img className='w-full outline outline-gray-400 max-h-96 object-cover my-4 rounded-xl' src={meal.imageUrl} alt={meal.title} />
             </div>
             <div className='mt-15 w-full ml-5'>

@@ -46,7 +46,7 @@ const ReviewSection = ({ mealId }) => {
     };
 
     return (
-        <div className="mt-10 w-1/2 h-max bg-gray-50 rounded-xl p-6 shadow-md border border-gray-400">
+        <div className="relative right-5 mt-10 w-1/2 h-max bg-gray-50 rounded-xl p-6 shadow-md border border-gray-400">
             <h2 className="text-2xl font-bold text-[#034f39] mb-4">
                 Reviews ({reviews.length})
             </h2>
