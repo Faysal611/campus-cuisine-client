@@ -38,7 +38,7 @@ const FAQ = () => {
     return (
         <Fade triggerOnce delay={50}>
             <div className='my-30 relative left-4'>
-                <Container maxWidth="lg" sx={{ my: 6 }}>
+                <Container sx={{ my: 6, maxWidth: "700px" }}>
                     <Typography variant="h4" align="center" gutterBottom color="#034f39" fontWeight="bold">
                         <FaQuestionCircle style={{ marginRight: '10px' }} />
                         Frequently Asked Questions
