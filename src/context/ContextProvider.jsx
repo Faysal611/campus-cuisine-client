@@ -29,7 +29,7 @@ const ContextProvider = ({ children }) => {
                 photoURL: data.photoURL
             })
             toast.success("Success!", {
-                duration: 3000,
+                duration: 1000,
                 style: {
                     background: '#333',
                     color: '#fff',
@@ -46,8 +46,8 @@ const ContextProvider = ({ children }) => {
 
         signInWithPopup(auth, provider)
         .then(() => {
-            toast.success("Success!", {
-                duration: 3000,
+            toast.success("Sign up Successful!", {
+                duration: 1000,
                 style: {
                     background: '#333',
                     color: '#fff',

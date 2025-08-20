@@ -20,7 +20,7 @@ const LogIn = () => {
 
         handleLogIn(formData.email, formData.password).then(() => {
             toast.success("Log in successful!", {
-                duration: 3000,
+                duration: 500,
                 style: { background: "#333", color: "#fff" },
             });
         });
