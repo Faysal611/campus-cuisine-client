@@ -11,7 +11,7 @@ const MealCard = ({ meal }) => {
                 <img
                     src={meal.imageUrl}
                     alt={meal.title}
-                    className="w-full h-[250px] object-cover rounded-t-2xl transform group-hover:scale-105 transition duration-500"
+                    className="w-full h-[250px] max-sm:h-[190px] object-cover rounded-t-2xl transform group-hover:scale-105 transition duration-500"
                 />
                 <span className="absolute top-3 left-3 bg-blue-100 text-blue-700 text-[14px] font-medium px-2 py-0.5 rounded-full capitalize">
                     {meal.category}

@@ -43,7 +43,7 @@ const Signup = () => {
             <div className="flex items-center gap-25 max-w-5xl md:flex-row bg-white shadow-lg rounded-lg overflow-hidden w-full">
 
                 {/* Left Image */}
-                <div >
+                <div className='max-sm:hidden'>
                     <img
                         src="./join-us.jpg"
                         alt="Signup"

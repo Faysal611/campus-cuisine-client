@@ -29,7 +29,7 @@ const UpcomingMeals = () => {
     return (
         <div>
             <h1 className='text-4xl text-[#034f1c] font-bold mb-10 mt-25 text-center'>All Upcoming Meals</h1>
-            <div className="mb-20 flex justify-between mx-24">
+            <div className="mb-20 flex max-sm:flex-col max-sm:mx-10 max-sm:gap-7 justify-between mx-24">
                 {
                     upcomingMeals.map(meal => <UpcomingMealCard meal={meal}></UpcomingMealCard>)
                 }

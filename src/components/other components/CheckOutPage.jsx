@@ -22,7 +22,7 @@ const CheckOutPage = () => {
 
     return (
         <div>
-            <div key={pkg.title} className={`mx-auto my-18 w-1/3 rounded-2xl shadow-xl border-3 ${pkg.border} ${pkg.bg} p-8 flex flex-col items-center`}>
+            <div key={pkg.title} className={`mx-auto max-sm:w-11/12 my-18 w-1/3 rounded-2xl shadow-xl border-3 ${pkg.border} ${pkg.bg} p-8 flex flex-col items-center`}>
                 {pkg.icon}
                 <h3 style={{color: `${pkg.color}`}} className="text-5xl font-bold mt-4">{pkg.title}</h3>
                 <p className="text-2xl font-semibold text-gray-700 mt-2">{pkg.price}</p>

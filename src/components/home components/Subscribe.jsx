@@ -37,7 +37,7 @@ const PremiumCards = () => {
 
     return (
         <Fade triggerOnce delay={50}>
-            <div className="max-w-[1150px] mx-auto mt-[320px] mb-32 px-6">
+            <div className="max-w-[1150px] mx-auto mt-[320px] max-sm:mt-[450px] mb-32 px-6">
                 <h2 className="text-4xl font-bold text-center text-[#034f1c] mb-12">Upgrade to Premium</h2>
                 <div className="grid md:grid-cols-3 gap-15">
                     {packages.map((pkg) => (

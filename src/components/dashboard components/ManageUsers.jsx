@@ -44,7 +44,7 @@ const ManageUsers = () => {
     return (
         <div>
             <p className='text-4xl text-[#034f1c] font-bold mb-5'>Manage Users</p>
-            <form onSubmit={handleSearch} className='flex gap-4 justify-end'>
+            <form onSubmit={handleSearch} className='flex gap-4 justify-end max-sm:flex-col max-sm:my-10'>
                 <select defaultValue={""} onChange={(e) => setSelected(e.target.value)} className='border border-gray-400 px-4 py-2 rounded-lg focus:outline-2 appearance-none focus:outline-[#034f1c]' name="type" id="">
                     <option value="" disabled>--Select search category--</option>
                     <option value="email">Email</option>
@@ -68,7 +68,7 @@ const ManageUsers = () => {
                         {userData.map((user, index) => (
                             
                             <tr key={index} className="border-b hover:bg-gray-100">
-                                <td className="py-3 px-4 flex items-center gap-3">
+                                <td className="py-3 px-7 flex items-center gap-3">
                                     <img
                                         src={user.photoURL}
                                         alt={user.username}
@@ -76,7 +76,7 @@ const ManageUsers = () => {
                                     />
                                     {user.username}
                                 </td>
-                                <td className="py-3 px-4">{user.email}</td>
+                                <td className="py-3 px-6">{user.email}</td>
                                 <td className="py-3 px-4 font-semibold text-[#034f1c]">
                                     <span className="flex items-center gap-1">
                                         <MdOutlineWorkspacePremium size={25} className="text-yellow-500" /> {user.badge}
